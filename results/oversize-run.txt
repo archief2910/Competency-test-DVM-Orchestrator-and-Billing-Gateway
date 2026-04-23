@@ -1,0 +1,18 @@
+﻿================================================================================
+ SoB 2026 - Nostream - Project 4 competency test - role=oversize
+================================================================================
+ host      : LAPTOP-TD06F4CQ
+ os        : Microsoft Windows NT 10.0.26200.0
+ node      : v22.16.0
+ python    : Python 3.13.3
+ captured  : 2026-04-24 04:39:15 +05:30
+ cmd       : npx tsx poc-dvm-ipc.ts --role=oversize
+--------------------------------------------------------------------------------
+
+[host.start]  role=oversize  node=v22.16.0  platform=win32  worker=python
+[error worker.stdout-cap]  label=w-oversize  pid=34316  limit=65536  seen=65581
+[assert.ok]  op=oversize  surfacedAs=OutputCapError  message=worker stdout exceeded 65536 B output cap
+[worker.exit]  label=w-oversize  pid=34316  code=null  signal=SIGTERM  killedBy=shutdown
+[scenario.summary]  role=oversize  passed=1
+[host.done]  role=oversize  elapsedMs=92
+

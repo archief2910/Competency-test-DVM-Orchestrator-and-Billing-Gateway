@@ -1,0 +1,25 @@
+﻿================================================================================
+ SoB 2026 - Nostream - Project 4 competency test - role=normal
+================================================================================
+ host      : LAPTOP-TD06F4CQ
+ os        : Microsoft Windows NT 10.0.26200.0
+ node      : v22.16.0
+ python    : Python 3.13.3
+ captured  : 2026-04-24 04:39:10 +05:30
+ cmd       : npx tsx poc-dvm-ipc.ts --role=normal
+--------------------------------------------------------------------------------
+
+[host.start]  role=normal  node=v22.16.0  platform=win32  worker=python
+[worker.ready]  pid=36260  protocol=1
+[assert.ok]  op=upper  result=HELLO NOSTREAM
+[assert.ok]  op=reverse  result=desserts
+[assert.ok]  op=word_count  result=4
+[assert.ok]  op=hash  result=b2cc55fbf1ba84e2d45009f9b6be526b60a9526b0dc2c8d82d20a6f0dedcebea
+[assert.ok]  op=echo  result={"nested":[1,2,{"three":3}]}
+[assert.ok]  op=slow  result={"slept_ms":50}
+[assert.ok]  op=unknown-op-xyz  error=worker reported error for op 'unknown-op-xyz': unknown op 'unknown-op-xyz'
+[assert.ok]  op=post-error sanity  result=STILL ALIVE
+[worker.exit]  label=w-normal  pid=36260  code=0  signal=null  killedBy=shutdown
+[scenario.summary]  role=normal  passed=8
+[host.done]  role=normal  elapsedMs=148
+

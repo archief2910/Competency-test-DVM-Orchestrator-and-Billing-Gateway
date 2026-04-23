@@ -1,0 +1,143 @@
+﻿================================================================================
+ SoB 2026 - Nostream - Project 4 competency test - recorded demo session
+================================================================================
+ host       : LAPTOP-TD06F4CQ
+ os         : Microsoft Windows NT 10.0.26200.0
+ node       : v22.16.0
+ npm        : 10.9.2
+ python     : Python 3.13.3
+ captured   : 2026-04-24 04:40:17 +05:30
+ transcript : C:\Users\manoj\nostream\competency-test-dvm\results\demo-session.txt
+================================================================================
+
+>>> [1/8] typecheck    (tsc --noEmit)
+--- cmd: npm run typecheck
+
+> nostream-dvm-ipc-poc@0.1.0 typecheck
+> tsc --noEmit
+
+--- exit: 0
+
+>>> [2/8] selftest     (13 pure-function assertions, no child process)
+--- cmd: npm run selftest
+
+> nostream-dvm-ipc-poc@0.1.0 selftest
+> tsx poc-dvm-ipc.ts --role=selftest
+
+[host.start]  role=selftest  node=v22.16.0  platform=win32  worker=python
+[selftest.ok]  case=frameValue encodes u32 BE length prefix
+[selftest.ok]  case=frameValue refuses oversize payloads
+[selftest.ok]  case=FrameParser decodes one whole frame
+[selftest.ok]  case=FrameParser decodes two frames in one chunk
+[selftest.ok]  case=FrameParser reassembles a frame split mid-header
+[selftest.ok]  case=FrameParser reassembles a frame split mid-body
+[selftest.ok]  case=FrameParser rejects zero-length frame
+[selftest.ok]  case=FrameParser rejects absurd length claims
+[selftest.ok]  case=FrameParser rejects malformed JSON
+[selftest.ok]  case=Deferred resolves its promise
+[selftest.ok]  case=Deferred rejects its promise
+[selftest.ok]  case=Typed errors have correct names
+[selftest.ok]  case=Buffer round-trips non-ASCII via frame/parse
+[selftest.summary]  passed=13
+[host.done]  role=selftest  elapsedMs=58
+--- exit: 0
+
+>>> [3/8] normal       (spawn Python, exercise all normal ops)
+--- cmd: npm run normal
+
+> nostream-dvm-ipc-poc@0.1.0 normal
+> tsx poc-dvm-ipc.ts --role=normal
+
+[host.start]  role=normal  node=v22.16.0  platform=win32  worker=python
+[worker.ready]  pid=43020  protocol=1
+[assert.ok]  op=upper  result=HELLO NOSTREAM
+[assert.ok]  op=reverse  result=desserts
+[assert.ok]  op=word_count  result=4
+[assert.ok]  op=hash  result=b2cc55fbf1ba84e2d45009f9b6be526b60a9526b0dc2c8d82d20a6f0dedcebea
+[assert.ok]  op=echo  result={"nested":[1,2,{"three":3}]}
+[assert.ok]  op=slow  result={"slept_ms":50}
+[assert.ok]  op=unknown-op-xyz  error=worker reported error for op 'unknown-op-xyz': unknown op 'unknown-op-xyz'
+[assert.ok]  op=post-error sanity  result=STILL ALIVE
+[worker.exit]  label=w-normal  pid=43020  code=0  signal=null  killedBy=shutdown
+[scenario.summary]  role=normal  passed=8
+[host.done]  role=normal  elapsedMs=140
+--- exit: 0
+
+>>> [4/8] crash        (Python exits 99; Node surfaces WorkerCrashError)
+--- cmd: npm run crash
+
+> nostream-dvm-ipc-poc@0.1.0 crash
+> tsx poc-dvm-ipc.ts --role=crash
+
+[host.start]  role=crash  node=v22.16.0  platform=win32  worker=python
+[worker.exit]  label=w-crash  pid=32516  code=99  signal=null  killedBy=null
+[assert.ok]  op=crash  surfacedAs=WorkerCrashError  message=worker exited (code=99, signal=null)
+[assert.ok]  op=crash.exit  exit={"code":99,"signal":null}
+[assert.ok]  case=post-crash invoke fails fast  surfacedAs=WorkerCrashError
+[scenario.summary]  role=crash  passed=3
+[host.done]  role=crash  elapsedMs=79
+--- exit: 0
+
+>>> [5/8] timeout      (Python hangs; Node escalates SIGTERM)
+--- cmd: npm run timeout
+
+> nostream-dvm-ipc-poc@0.1.0 timeout
+> tsx poc-dvm-ipc.ts --role=timeout
+
+[host.start]  role=timeout  node=v22.16.0  platform=win32  worker=python
+[warn worker.timeout]  label=w-timeout  op=hang  id=r-a8b60f9a-bfb2-4897-9924-430ee3d1eddf  timeoutMs=1000
+[assert.ok]  op=hang  surfacedAs=WorkerTimeoutError  timeoutMs=1000  elapsedMs=1072
+[worker.exit]  label=w-timeout  pid=14416  code=null  signal=SIGTERM  killedBy=timeout
+[assert.ok]  case=worker killed  exit={"code":null,"signal":"SIGTERM"}
+[scenario.summary]  role=timeout  passed=3
+[host.done]  role=timeout  elapsedMs=1091
+--- exit: 0
+
+>>> [6/8] oversize     (Python emits > cap; Node trips OutputCapError)
+--- cmd: npm run oversize
+
+> nostream-dvm-ipc-poc@0.1.0 oversize
+> tsx poc-dvm-ipc.ts --role=oversize
+
+[host.start]  role=oversize  node=v22.16.0  platform=win32  worker=python
+[error worker.stdout-cap]  label=w-oversize  pid=17832  limit=65536  seen=65581
+[assert.ok]  op=oversize  surfacedAs=OutputCapError  message=worker stdout exceeded 65536 B output cap
+[worker.exit]  label=w-oversize  pid=17832  code=null  signal=SIGTERM  killedBy=shutdown
+[scenario.summary]  role=oversize  passed=1
+[host.done]  role=oversize  elapsedMs=112
+--- exit: 0
+
+>>> [7/8] concurrent   (4 workers, 12 requests, round-robin)
+--- cmd: npm run concurrent
+
+> nostream-dvm-ipc-poc@0.1.0 concurrent
+> tsx poc-dvm-ipc.ts --role=concurrent
+
+[host.start]  role=concurrent  node=v22.16.0  platform=win32  worker=python
+[pool.ready]  workers=4
+[assert.ok]  case=all results correct  count=12  elapsedMs=2
+[worker.exit]  label=w-1  pid=42392  code=0  signal=null  killedBy=shutdown
+[worker.exit]  label=w-0  pid=42288  code=0  signal=null  killedBy=shutdown
+[worker.exit]  label=w-3  pid=36272  code=0  signal=null  killedBy=shutdown
+[worker.exit]  label=w-2  pid=40076  code=0  signal=null  killedBy=shutdown
+[scenario.summary]  role=concurrent  passed=1  workers=4  requests=12
+[host.done]  role=concurrent  elapsedMs=108
+--- exit: 0
+
+>>> [8/8] invalid-reply(Python emits non-JSON bytes; Node FrameError)
+--- cmd: npm run invalid-reply
+
+> nostream-dvm-ipc-poc@0.1.0 invalid-reply
+> tsx poc-dvm-ipc.ts --role=invalid-reply
+
+[host.start]  role=invalid-reply  node=v22.16.0  platform=win32  worker=python
+[error worker.frame-error]  label=w-invalid  err=JSON parse failed: Unexpected token '<', "<<< NOT JSON >>>" is not valid JSON
+[assert.ok]  case=invalid reply surfaces typed error  surfacedAs=FrameError
+[worker.exit]  label=w-invalid  pid=35716  code=null  signal=SIGTERM  killedBy=shutdown
+[scenario.summary]  role=invalid-reply  passed=1
+[host.done]  role=invalid-reply  elapsedMs=78
+--- exit: 0
+
+================================================================================
+ DEMO SESSION COMPLETE - all 8 phases exited 0.
+================================================================================

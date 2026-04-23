@@ -1,0 +1,19 @@
+﻿================================================================================
+ SoB 2026 - Nostream - Project 4 competency test - role=timeout
+================================================================================
+ host      : LAPTOP-TD06F4CQ
+ os        : Microsoft Windows NT 10.0.26200.0
+ node      : v22.16.0
+ python    : Python 3.13.3
+ captured  : 2026-04-24 04:39:13 +05:30
+ cmd       : npx tsx poc-dvm-ipc.ts --role=timeout
+--------------------------------------------------------------------------------
+
+[host.start]  role=timeout  node=v22.16.0  platform=win32  worker=python
+[warn worker.timeout]  label=w-timeout  op=hang  id=r-eed84f35-32b0-48af-9adc-0e756f23a90e  timeoutMs=1000
+[assert.ok]  op=hang  surfacedAs=WorkerTimeoutError  timeoutMs=1000  elapsedMs=1082
+[worker.exit]  label=w-timeout  pid=31932  code=null  signal=SIGTERM  killedBy=timeout
+[assert.ok]  case=worker killed  exit={"code":null,"signal":"SIGTERM"}
+[scenario.summary]  role=timeout  passed=3
+[host.done]  role=timeout  elapsedMs=1102
+

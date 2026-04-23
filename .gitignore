@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+
+# Python bytecode from the worker
+__pycache__/
+*.pyc
+
+# keep captured evidence; let generated logs through so the folder matches competency-test/
+!results/*.txt

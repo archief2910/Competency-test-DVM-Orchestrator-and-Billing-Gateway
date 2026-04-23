@@ -1,0 +1,18 @@
+﻿================================================================================
+ SoB 2026 - Nostream - Project 4 competency test - role=invalid-reply
+================================================================================
+ host      : LAPTOP-TD06F4CQ
+ os        : Microsoft Windows NT 10.0.26200.0
+ node      : v22.16.0
+ python    : Python 3.13.3
+ captured  : 2026-04-24 04:39:18 +05:30
+ cmd       : npx tsx poc-dvm-ipc.ts --role=invalid-reply
+--------------------------------------------------------------------------------
+
+[host.start]  role=invalid-reply  node=v22.16.0  platform=win32  worker=python
+[error worker.frame-error]  label=w-invalid  err=JSON parse failed: Unexpected token '<', "<<< NOT JSON >>>" is not valid JSON
+[assert.ok]  case=invalid reply surfaces typed error  surfacedAs=FrameError
+[worker.exit]  label=w-invalid  pid=33768  code=null  signal=SIGTERM  killedBy=shutdown
+[scenario.summary]  role=invalid-reply  passed=1
+[host.done]  role=invalid-reply  elapsedMs=100
+

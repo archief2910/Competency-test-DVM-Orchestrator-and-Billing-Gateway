@@ -1,0 +1,19 @@
+﻿================================================================================
+ SoB 2026 - Nostream - Project 4 competency test - role=crash
+================================================================================
+ host      : LAPTOP-TD06F4CQ
+ os        : Microsoft Windows NT 10.0.26200.0
+ node      : v22.16.0
+ python    : Python 3.13.3
+ captured  : 2026-04-24 04:39:11 +05:30
+ cmd       : npx tsx poc-dvm-ipc.ts --role=crash
+--------------------------------------------------------------------------------
+
+[host.start]  role=crash  node=v22.16.0  platform=win32  worker=python
+[worker.exit]  label=w-crash  pid=37612  code=99  signal=null  killedBy=null
+[assert.ok]  op=crash  surfacedAs=WorkerCrashError  message=worker exited (code=99, signal=null)
+[assert.ok]  op=crash.exit  exit={"code":99,"signal":null}
+[assert.ok]  case=post-crash invoke fails fast  surfacedAs=WorkerCrashError
+[scenario.summary]  role=crash  passed=3
+[host.done]  role=crash  elapsedMs=91
+

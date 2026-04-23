@@ -1,0 +1,42 @@
+{
+  "name": "nostream-dvm-ipc-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Summer of Bitcoin 2026 · Nostream · Project 4 (Autonomous DVM Orchestrator & Billing Gateway) — Competency Test. Standalone Node.js ↔ Python stdio IPC PoC using `u32 BE length || UTF-8 JSON` framing, correlation-id request/response multiplexing, AbortController-driven SIGTERM→SIGKILL timeout escalation, process-group detach on POSIX, and bounded output caps. Same wire contract and same lifecycle discipline as the production `StdioWorkerRunner` in proposal Section 8.3.",
+  "keywords": [
+    "nostr",
+    "nostream",
+    "dvm",
+    "nip-90",
+    "nip-89",
+    "nip-47",
+    "ipc",
+    "child-process",
+    "stdio",
+    "summer-of-bitcoin",
+    "sob2026"
+  ],
+  "author": "Aryan Gautam <archief117@gmail.com> (https://github.com/archief2910)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "scripts": {
+    "selftest": "tsx poc-dvm-ipc.ts --role=selftest",
+    "normal": "tsx poc-dvm-ipc.ts --role=normal",
+    "crash": "tsx poc-dvm-ipc.ts --role=crash",
+    "timeout": "tsx poc-dvm-ipc.ts --role=timeout",
+    "oversize": "tsx poc-dvm-ipc.ts --role=oversize",
+    "concurrent": "tsx poc-dvm-ipc.ts --role=concurrent",
+    "invalid-reply": "tsx poc-dvm-ipc.ts --role=invalid-reply",
+    "typecheck": "tsc --noEmit",
+    "help": "tsx poc-dvm-ipc.ts --help",
+    "test": "npm run typecheck && npm run selftest && npm run normal && npm run crash && npm run timeout && npm run concurrent"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.0"
+  }
+}

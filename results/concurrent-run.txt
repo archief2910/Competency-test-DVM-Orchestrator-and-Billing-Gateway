@@ -1,0 +1,21 @@
+﻿================================================================================
+ SoB 2026 - Nostream - Project 4 competency test - role=concurrent
+================================================================================
+ host      : LAPTOP-TD06F4CQ
+ os        : Microsoft Windows NT 10.0.26200.0
+ node      : v22.16.0
+ python    : Python 3.13.3
+ captured  : 2026-04-24 04:39:17 +05:30
+ cmd       : npx tsx poc-dvm-ipc.ts --role=concurrent
+--------------------------------------------------------------------------------
+
+[host.start]  role=concurrent  node=v22.16.0  platform=win32  worker=python
+[pool.ready]  workers=4
+[assert.ok]  case=all results correct  count=12  elapsedMs=4
+[worker.exit]  label=w-0  pid=33588  code=0  signal=null  killedBy=shutdown
+[worker.exit]  label=w-1  pid=34952  code=0  signal=null  killedBy=shutdown
+[worker.exit]  label=w-2  pid=10088  code=0  signal=null  killedBy=shutdown
+[worker.exit]  label=w-3  pid=14164  code=0  signal=null  killedBy=shutdown
+[scenario.summary]  role=concurrent  passed=1  workers=4  requests=12
+[host.done]  role=concurrent  elapsedMs=179
+

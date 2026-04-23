@@ -1,0 +1,28 @@
+﻿================================================================================
+ SoB 2026 - Nostream - Project 4 competency test - role=selftest
+================================================================================
+ host      : LAPTOP-TD06F4CQ
+ os        : Microsoft Windows NT 10.0.26200.0
+ node      : v22.16.0
+ python    : Python 3.13.3
+ captured  : 2026-04-24 04:39:08 +05:30
+ cmd       : npx tsx poc-dvm-ipc.ts --role=selftest
+--------------------------------------------------------------------------------
+
+[host.start]  role=selftest  node=v22.16.0  platform=win32  worker=python
+[selftest.ok]  case=frameValue encodes u32 BE length prefix
+[selftest.ok]  case=frameValue refuses oversize payloads
+[selftest.ok]  case=FrameParser decodes one whole frame
+[selftest.ok]  case=FrameParser decodes two frames in one chunk
+[selftest.ok]  case=FrameParser reassembles a frame split mid-header
+[selftest.ok]  case=FrameParser reassembles a frame split mid-body
+[selftest.ok]  case=FrameParser rejects zero-length frame
+[selftest.ok]  case=FrameParser rejects absurd length claims
+[selftest.ok]  case=FrameParser rejects malformed JSON
+[selftest.ok]  case=Deferred resolves its promise
+[selftest.ok]  case=Deferred rejects its promise
+[selftest.ok]  case=Typed errors have correct names
+[selftest.ok]  case=Buffer round-trips non-ASCII via frame/parse
+[selftest.summary]  passed=13
+[host.done]  role=selftest  elapsedMs=41
+
